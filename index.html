@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e35">
+  <meta name="description" content="An independent, data-led comparison of three UK-listed banking groups using FY2025 and FY2024 reported results.">
+  <title>Financial Analyser — UK bank performance, FY2025</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17221f;
+      --muted: #68726d;
+      --paper: #f3f4ee;
+      --white: #fffefa;
+      --line: #e2e5dc;
+      --forest: #173e35;
+      --forest-dark: #102f28;
+      --mint: #b9e7c7;
+      --mint-dark: #286e54;
+      --amber: #edb957;
+      --coral: #e27e62;
+      --shadow: 0 18px 48px rgba(25, 50, 41, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: inherit; }
+    button { font: inherit; }
+
+    .site-header {
+      max-width: 1320px;
+      padding: 22px 36px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: var(--forest); color: var(--mint);
+      display: grid; place-items: center; font-size: 13px; font-weight: 800; letter-spacing: -.05em;
+    }
+    .brand-name { font-size: 15px; font-weight: 760; letter-spacing: -.03em; }
+    .brand-note { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+    .main-nav { display: flex; gap: 28px; align-items: center; }
+    .main-nav a { color: #59645e; font-size: 12px; font-weight: 650; text-decoration: none; }
+    .main-nav a:hover, .main-nav a:focus-visible { color: var(--forest); text-decoration: underline; text-underline-offset: 4px; }
+    .nav-tag { border: 1px solid #d8ddd3; border-radius: 99px; padding: 9px 12px; color: #46544d; font-size: 10px; font-weight: 720; letter-spacing: .08em; text-transform: uppercase; }
+
+    main { max-width: 1320px; margin: 0 auto; padding: 0 36px 64px; }
+    .hero {
+      position: relative; overflow: hidden; min-height: 370px;
+      padding: 46px 50px; border-radius: 26px;
+      color: #f7f8f2; background: var(--forest); box-shadow: var(--shadow);
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr); gap: 38px; align-items: center;
+    }
+    .hero::before, .hero::after { content: ""; position: absolute; border: 1px solid rgba(220, 247, 226, .12); border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 510px; height: 510px; right: -168px; top: -265px; }
+    .hero::after { width: 360px; height: 360px; right: -93px; top: -190px; }
+    .hero-copy, .brief-card { position: relative; z-index: 1; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; color: var(--mint); font-size: 10px; line-height: 1.4; font-weight: 760; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 23px; height: 1px; background: var(--mint); }
+    h1 { max-width: 710px; margin: 0; font-size: clamp(40px, 5.6vw, 68px); line-height: .99; letter-spacing: -.065em; font-weight: 720; }
+    .hero-lede { max-width: 565px; margin: 21px 0 0; color: #d5e1d9; font-size: 15px; line-height: 1.75; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 27px; }
+    .hero-pill { padding: 8px 11px; border: 1px solid rgba(227, 243, 230, .25); border-radius: 99px; color: #e8f1e9; font-size: 10px; font-weight: 650; }
+    .hero-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 99px; background: var(--mint); color: var(--forest-dark); font-size: 10px; font-weight: 760; text-decoration: none; }
+    .hero-link:hover { background: #d2f0d9; }
+    .brief-card { align-self: stretch; max-width: 340px; margin-left: auto; padding: 23px 22px 20px; border: 1px solid rgba(224, 242, 228, .16); border-radius: 18px; background: rgba(8, 34, 27, .25); backdrop-filter: blur(8px); }
+    .brief-label { margin: 0; color: #b7cec0; font-size: 10px; font-weight: 740; letter-spacing: .15em; text-transform: uppercase; }
+    .brief-title { margin: 21px 0 6px; font-size: 28px; line-height: 1.05; letter-spacing: -.04em; }
+    .brief-copy { margin: 0; color: #d3e1d8; font-size: 12px; line-height: 1.65; }
+    .brief-rule { height: 1px; margin: 20px 0 15px; background: rgba(231, 246, 234, .17); }
+    .brief-foot { display: flex; justify-content: space-between; gap: 12px; color: #b7cec0; font-size: 10px; }
+    .brief-foot strong { color: #f4f8f3; font-weight: 680; }
+
+    .section-intro { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 46px 2px 18px; }
+    .section-kicker { margin: 0 0 7px; color: var(--mint-dark); font-size: 10px; font-weight: 760; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(23px, 3vw, 31px); line-height: 1.15; letter-spacing: -.045em; font-weight: 720; }
+    .section-sub { max-width: 420px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .insight-card { min-height: 148px; padding: 21px 22px; border: 1px solid var(--line); border-radius: 17px; background: var(--white); }
+    .insight-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .insight-number { font-size: 31px; font-weight: 740; letter-spacing: -.06em; }
+    .insight-icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; background: #edf6ef; color: var(--mint-dark); font-size: 14px; font-weight: 800; }
+    .insight-title { margin: 13px 0 4px; font-size: 12px; font-weight: 720; }
+    .insight-copy { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+
+    .analysis-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(270px, .75fr); align-items: stretch; gap: 15px; margin-top: 15px; }
+    .panel { border: 1px solid var(--line); border-radius: 20px; background: var(--white); box-shadow: 0 8px 28px rgba(25, 50, 41, .035); }
+    .chart-panel { padding: 27px 28px 23px; }
+    .chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+    .chart-title { margin: 0; font-size: 18px; letter-spacing: -.035em; }
+    .chart-desc { margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .metric-switch { display: flex; flex-shrink: 0; gap: 4px; padding: 4px; border: 1px solid #e5e8df; border-radius: 11px; background: #f4f5ef; }
+    .metric-switch button { padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; color: #65716a; cursor: pointer; font-size: 10px; font-weight: 720; }
+    .metric-switch button[aria-pressed="true"] { background: var(--forest); color: white; box-shadow: 0 2px 5px rgba(20, 50, 41, .14); }
+    .metric-switch button:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+    .chart-legend { display: flex; gap: 18px; align-items: center; margin: 27px 0 17px 124px; color: #67716b; font-size: 10px; font-weight: 650; }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 3px; background: #c7d0c9; }
+    .legend-swatch.current { background: var(--mint-dark); }
+    .chart-rows { display: grid; gap: 20px; }
+    .bank-row { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 17px; align-items: center; }
+    .bank-name { font-size: 12px; font-weight: 760; letter-spacing: -.02em; }
+    .bank-type { display: block; margin-top: 4px; color: #87918a; font-size: 9px; font-weight: 600; }
+    .bank-bars { display: grid; gap: 7px; }
+    .bar-line { display: grid; grid-template-columns: 31px minmax(0, 1fr) 48px; align-items: center; gap: 8px; }
+    .bar-year { color: #838d86; font-size: 9px; font-weight: 650; }
+    .bar-track { height: 11px; overflow: hidden; border-radius: 99px; background: #eef0e9; }
+    .bar-fill { height: 100%; min-width: 2px; border-radius: inherit; transition: width .38s ease; background: #c7d0c9; }
+    .bar-fill.current { background: var(--mint-dark); }
+    .bar-value { color: #3e4943; font-size: 10px; font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; }
+    .scale { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 17px; margin-top: 17px; }
+    .scale-values { display: flex; justify-content: space-between; padding: 0 55px 0 39px; color: #9aa29c; font-size: 9px; font-variant-numeric: tabular-nums; }
+    .chart-note { display: flex; gap: 9px; align-items: flex-start; margin-top: 22px; padding: 12px 13px; border-radius: 12px; background: #f1f6ef; color: #58675e; font-size: 10px; line-height: 1.55; }
+    .chart-note b { flex: 0 0 auto; color: var(--forest); }
+    .reading-panel { padding: 26px 24px; background: #e9f0e7; }
+    .reading-label { display: flex; align-items: center; gap: 8px; color: var(--mint-dark); font-size: 10px; font-weight: 760; letter-spacing: .14em; text-transform: uppercase; }
+    .reading-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint-dark); }
+    .reading-panel h3 { margin: 20px 0 12px; font-size: 22px; line-height: 1.17; letter-spacing: -.045em; }
+    .reading-panel > p { margin: 0; color: #5f6b63; font-size: 11px; line-height: 1.7; }
+    .read-facts { display: grid; gap: 12px; margin-top: 23px; padding-top: 19px; border-top: 1px solid #d4dfd2; }
+    .read-fact { display: grid; grid-template-columns: 24px 1fr; gap: 9px; color: #56645a; font-size: 10px; line-height: 1.55; }
+    .fact-index { color: var(--mint-dark); font-size: 9px; font-weight: 800; }
+    .read-fact strong { color: #233d30; }
+
+    .table-panel { margin-top: 15px; padding: 25px 27px 20px; }
+    .table-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+    .table-head h3 { margin: 0; font-size: 16px; letter-spacing: -.03em; }
+    .table-head p { margin: 0; color: var(--muted); font-size: 10px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: left; }
+    th { padding: 11px 12px; border-bottom: 1px solid var(--line); color: #88918b; font-size: 9px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    td { padding: 13px 12px; border-bottom: 1px solid #edf0e9; color: #46524b; font-variant-numeric: tabular-nums; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td:first-child { color: var(--ink); font-weight: 720; }
+    .delta { display: inline-flex; align-items: center; gap: 5px; color: #236a4d; font-weight: 730; }
+    .table-foot { margin: 14px 0 0; color: #7b857e; font-size: 10px; line-height: 1.55; }
+
+    .lower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+    .info-panel { padding: 25px 26px; }
+    .info-panel h3 { margin: 0 0 17px; font-size: 16px; letter-spacing: -.03em; }
+    .method-list { display: grid; gap: 15px; }
+    .method-item { display: grid; grid-template-columns: 28px 1fr; gap: 11px; }
+    .method-num { width: 25px; height: 25px; display: grid; place-items: center; border: 1px solid #dce4da; border-radius: 8px; color: var(--mint-dark); font-size: 9px; font-weight: 800; }
+    .method-item strong { display: block; margin: 1px 0 4px; font-size: 11px; }
+    .method-item p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .source-list { display: grid; gap: 10px; }
+    .source-link { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 12px 13px; border: 1px solid #edf0e9; border-radius: 11px; text-decoration: none; transition: border-color .2s, transform .2s; }
+    .source-link:hover { transform: translateY(-1px); border-color: #b7d2bf; }
+    .source-link strong { display: block; font-size: 10px; }
+    .source-link small { display: block; margin-top: 4px; color: #828c85; font-size: 9px; }
+    .source-arrow { color: var(--mint-dark); font-size: 16px; }
+    .disclaimer { margin: 17px 0 0; padding: 12px 13px; border-left: 2px solid var(--amber); background: #fbf8ee; color: #716a58; font-size: 9px; line-height: 1.6; }
+
+    .news-desk { margin-top: 15px; padding: 27px; }
+    .news-head { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-bottom: 22px; }
+    .news-head .section-kicker { margin-bottom: 7px; }
+    .news-head h2 { font-size: 25px; }
+    .news-head .section-sub { max-width: 450px; }
+    .news-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px; max-width: 650px; margin-bottom: 19px; }
+    .news-search input { width: 100%; min-height: 42px; padding: 0 14px; border: 1px solid #dfe4db; border-radius: 10px; background: #fbfcf8; color: var(--ink); font: inherit; font-size: 11px; }
+    .news-search input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+    .news-search button { min-height: 42px; padding: 0 15px; border: 0; border-radius: 10px; background: var(--forest); color: white; cursor: pointer; font-size: 10px; font-weight: 730; }
+    .news-search button:hover { background: var(--forest-dark); }
+    .search-caption { grid-column: 1 / -1; margin: -2px 0 0 2px; color: #87918a; font-size: 9px; }
+    .news-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .news-link { min-height: 106px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 15px; border: 1px solid #e8ebe4; border-radius: 13px; background: #fbfcf8; text-decoration: none; transition: transform .2s, border-color .2s; }
+    .news-link:hover { transform: translateY(-2px); border-color: #bdd2c1; }
+    .news-link-top { display: flex; justify-content: space-between; align-items: center; gap: 7px; }
+    .news-category { color: #88928a; font-size: 8px; font-weight: 760; letter-spacing: .12em; text-transform: uppercase; }
+    .news-external { color: var(--mint-dark); font-size: 13px; }
+    .news-publisher { font-size: 13px; font-weight: 760; letter-spacing: -.03em; }
+    .news-cta { color: #748078; font-size: 9px; }
+    .news-policy { display: grid; grid-template-columns: 25px 1fr; gap: 10px; margin-top: 16px; padding: 13px 14px; border-radius: 12px; background: #f1f5ee; color: #627067; font-size: 9px; line-height: 1.65; }
+    .policy-mark { width: 21px; height: 21px; display: grid; place-items: center; border-radius: 7px; background: #dfece0; color: var(--mint-dark); font-size: 11px; font-weight: 800; }
+    .news-policy a { color: var(--forest); font-weight: 720; text-underline-offset: 2px; }
+
+    .prices-panel { margin-top: 15px; padding: 27px; }
+    .prices-head { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-bottom: 20px; }
+    .prices-head .section-kicker { margin-bottom: 7px; }
+    .prices-head h2 { font-size: 25px; }
+    .prices-head .section-sub { max-width: 475px; }
+    .prices-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 13px; margin-bottom: 14px; }
+    .market-facts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .market-fact { display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid #e5e9e0; border-radius: 99px; color: #6c7770; font-size: 9px; }
+    .market-fact strong { color: #33483b; font-weight: 740; }
+    .prices-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .prices-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 0 12px; border: 1px solid #dbe2d8; border-radius: 9px; background: var(--white); color: var(--forest); font-size: 9px; font-weight: 740; text-decoration: none; }
+    .prices-button.primary { border-color: var(--forest); background: var(--forest); color: white; }
+    .prices-button:hover { border-color: var(--mint-dark); }
+    .stock-widget-shell { width: min(100%, 760px); aspect-ratio: 1 / 1; min-height: 0; margin: 0 auto; overflow: hidden; border: 1px solid #e7ebe3; border-radius: 18px; background: #fbfcf8; box-shadow: 0 12px 34px rgba(25, 50, 41, .07); }
+    .tradingview-widget-container { width: 100%; height: 100%; }
+    .tradingview-widget-container__widget { width: 100%; height: calc(100% - 26px); }
+    .tradingview-widget-copyright { height: 26px; padding: 5px 9px; color: #87918a; font-size: 9px; text-align: right; }
+    .tradingview-widget-copyright a { color: #567b68; text-decoration: none; }
+    .prices-disclosure { margin: 14px 0 0; color: #7b857e; font-size: 9px; line-height: 1.65; }
+    .prices-disclosure a { color: #476d56; font-weight: 700; text-underline-offset: 2px; }
+    .provider-details { margin-top: 10px; border-top: 1px solid #edf0e9; padding-top: 10px; color: #748078; font-size: 9px; line-height: 1.65; }
+    .provider-details summary { width: fit-content; color: #496e57; cursor: pointer; font-weight: 720; }
+    .provider-details p { max-width: 900px; margin: 8px 0 0; }
+
+    .events-panel { margin-top: 15px; padding: 27px; }
+    .events-head { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-bottom: 20px; }
+    .events-head .section-kicker { margin-bottom: 7px; }
+    .events-head h2 { font-size: 25px; }
+    .events-head .section-sub { max-width: 500px; }
+    .events-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(290px, .7fr); gap: 14px; align-items: stretch; }
+    .calendar-card { min-width: 0; overflow: hidden; border: 1px solid #e7ebe3; border-radius: 16px; background: #fbfcf8; }
+    .calendar-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #e7ebe3; }
+    .calendar-card-head strong { font-size: 11px; }
+    .calendar-card-head a { color: #476d56; font-size: 9px; font-weight: 720; text-decoration: none; }
+    .calendar-widget-shell { height: 590px; min-height: 420px; }
+    .calendar-widget-shell tv-economic-calendar { display: block; width: 100%; height: 100%; }
+    .calendar-fallback { padding: 16px; color: #748078; font-size: 10px; line-height: 1.6; }
+    .calendar-fallback a { color: var(--forest); font-weight: 720; }
+    .impact-panel { padding: 21px; border-radius: 16px; background: #e9f0e7; }
+    .impact-heading { display: flex; align-items: center; gap: 8px; color: var(--mint-dark); font-size: 9px; font-weight: 760; letter-spacing: .14em; text-transform: uppercase; }
+    .impact-heading::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint-dark); }
+    .impact-title { margin: 13px 0 7px; font-size: 19px; line-height: 1.18; letter-spacing: -.04em; }
+    .impact-intro { margin: 0; color: #5f6b63; font-size: 10px; line-height: 1.6; }
+    .impact-list { display: grid; gap: 9px; margin-top: 16px; }
+    .impact-item { padding: 12px; border: 1px solid rgba(73, 110, 87, .13); border-radius: 11px; background: rgba(255, 254, 250, .7); }
+    .impact-item h3 { margin: 0 0 5px; color: #233d30; font-size: 10px; }
+    .impact-item p { margin: 0; color: #5f6b63; font-size: 9px; line-height: 1.55; }
+    .expectations-note { margin: 12px 0 0; padding-top: 11px; border-top: 1px solid #d4dfd2; color: #58675e; font-size: 9px; line-height: 1.6; }
+    .events-disclosure { margin: 12px 0 0; color: #7b857e; font-size: 9px; line-height: 1.6; }
+    .events-disclosure a { color: #476d56; font-weight: 700; text-underline-offset: 2px; }
+
+    .site-footer { max-width: 1320px; margin: 0 auto; padding: 0 36px 32px; display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #89928c; font-size: 9px; }
+    .footer-brand { color: var(--forest); font-weight: 740; }
+    .footer-right { text-align: right; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr minmax(220px, .65fr); gap: 22px; padding: 38px 35px; }
+      .analysis-grid { grid-template-columns: 1fr; }
+      .reading-panel { display: grid; grid-template-columns: .8fr 1.2fr; column-gap: 20px; }
+      .reading-label { grid-column: 1 / -1; }
+      .reading-panel h3 { margin-top: 14px; }
+      .read-facts { margin-top: 14px; padding-top: 0; border-top: 0; }
+      .news-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .prices-head { display: block; }
+      .prices-head .section-sub { margin-top: 9px; }
+      .events-head { display: block; }
+      .events-head .section-sub { margin-top: 9px; }
+      .events-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .site-header { padding: 16px 18px; flex-wrap: wrap; }
+      .main-nav { width: 100%; justify-content: space-between; gap: 10px; }
+      .main-nav a { font-size: 10px; }
+      .nav-tag { display: none; }
+      main { padding: 0 14px 42px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 27px; padding: 31px 24px; border-radius: 20px; }
+      .hero-copy { max-width: 540px; }
+      h1 { font-size: clamp(42px, 12vw, 61px); }
+      .hero-lede { font-size: 13px; }
+      .brief-card { max-width: none; margin: 0; padding: 17px; }
+      .brief-title { margin-top: 12px; font-size: 23px; }
+      .brief-rule { margin: 13px 0; }
+      .section-intro { display: block; margin-top: 34px; }
+      .section-sub { margin-top: 9px; }
+      .insight-grid { grid-template-columns: 1fr; gap: 9px; }
+      .insight-card { min-height: auto; padding: 16px 18px; }
+      .insight-top { align-items: flex-start; }
+      .insight-number { font-size: 27px; }
+      .chart-panel { padding: 21px 16px 18px; }
+      .chart-head { display: block; }
+      .metric-switch { width: max-content; margin-top: 14px; }
+      .metric-switch button { padding: 8px 9px; }
+      .chart-legend { margin: 21px 0 15px; }
+      .bank-row { grid-template-columns: 79px minmax(0, 1fr); gap: 10px; }
+      .bank-name { font-size: 10px; }
+      .bank-type { font-size: 8px; }
+      .bar-line { grid-template-columns: 27px minmax(0, 1fr) 42px; gap: 5px; }
+      .scale { grid-template-columns: 79px minmax(0, 1fr); gap: 10px; }
+      .scale-values { padding: 0 47px 0 32px; font-size: 8px; }
+      .reading-panel { display: block; padding: 22px 19px; }
+      .reading-panel h3 { margin-top: 15px; }
+      .read-facts { margin-top: 18px; padding-top: 16px; border-top: 1px solid #d4dfd2; }
+      .table-panel { padding: 20px 16px; }
+      .table-head { display: block; }
+      .table-head p { margin-top: 6px; }
+      table { min-width: 470px; }
+      .lower-grid { grid-template-columns: 1fr; }
+      .news-desk { padding: 21px 17px; }
+      .news-head { display: block; }
+      .news-head .section-sub { margin-top: 9px; }
+      .news-head h2 { font-size: 22px; }
+      .news-search { grid-template-columns: 1fr; }
+      .search-caption { grid-column: auto; }
+      .news-links { gap: 8px; }
+      .news-link { min-height: 96px; padding: 12px; }
+      .news-publisher { font-size: 11px; }
+      .prices-panel { padding: 21px 17px; }
+      .prices-head h2 { font-size: 22px; }
+      .prices-toolbar { align-items: flex-start; }
+      .prices-actions { width: 100%; }
+      .prices-button { flex: 1; }
+      .stock-widget-shell { width: min(100%, 500px); min-height: 0; aspect-ratio: 1 / 1; }
+      .tradingview-widget-container { width: 100%; height: 100%; }
+      .tradingview-widget-container__widget { height: calc(100% - 26px); }
+      .events-panel { padding: 21px 17px; }
+      .events-head h2 { font-size: 22px; }
+      .calendar-card-head { align-items: flex-start; flex-direction: column; }
+      .calendar-widget-shell { height: 560px; min-height: 380px; }
+      .impact-panel { padding: 18px; }
+      .info-panel { padding: 21px 18px; }
+      .site-footer { padding: 0 17px 24px; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Financial Analyser home">
+      <span class="brand-mark" aria-hidden="true">FA</span>
+      <span><span class="brand-name">Financial Analyser</span><span class="brand-note">Independent finance notes</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#prices">Prices</a>
+      <a href="#events">Events</a>
+      <a href="#news">News desk</a>
+      <a href="#methodology">Method</a>
+      <a href="#sources">Sources</a>
+      <span class="nav-tag">FY 2025 edition</span>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Banking, in context · Research note 01</p>
+        <h1 id="page-title">UK bank performance, beyond one headline number.</h1>
+        <p class="hero-lede">A data-led comparison of three UK-listed banking groups. Explore how reported returns and cost efficiency changed between 2024 and 2025, then look at the context behind the ratios.</p>
+        <div class="hero-meta">
+          <span class="hero-pill">FY 2025 vs FY 2024</span>
+          <span class="hero-pill">Three banking groups</span>
+          <span class="hero-pill">Primary-source data</span>
+          <a class="hero-link" href="#prices">View share prices <span aria-hidden="true">↓</span></a>
+          <a class="hero-link" href="#events">Market events <span aria-hidden="true">↓</span></a>
+          <a class="hero-link" href="#news">Open News Desk <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <aside class="brief-card" aria-label="Research brief">
+        <p class="brief-label">The question</p>
+        <h2 class="brief-title">Did returns improve as costs came down?</h2>
+        <p class="brief-copy">The reported ratios point in the same direction across this sample. The details matter: each group has a different business mix and reporting basis.</p>
+        <div class="brief-rule"></div>
+        <div class="brief-foot"><span>Reporting period</span><strong>Year ended 31 Dec 2025</strong></div>
+      </aside>
+    </section>
+
+    <section id="dashboard" aria-labelledby="snapshot-title">
+      <div class="section-intro">
+        <div><p class="section-kicker">01 / Snapshot</p><h2 id="snapshot-title">Three signals from the annual results</h2></div>
+        <p class="section-sub">Reported group-level figures, rounded as shown in the companies’ results. Changes are year-on-year percentage points.</p>
+      </div>
+      <div class="insight-grid">
+        <article class="insight-card">
+          <div class="insight-top"><span class="insight-number">3 / 3</span><span class="insight-icon" aria-hidden="true">↗</span></div>
+          <h3 class="insight-title">Higher reported returns</h3>
+          <p class="insight-copy">All three groups reported a year-on-year increase in return on tangible equity.</p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-top"><span class="insight-number">+1.7 pp</span><span class="insight-icon" aria-hidden="true">↑</span></div>
+          <h3 class="insight-title">Largest RoTE increase · NatWest</h3>
+          <p class="insight-copy">NatWest’s reported return rose from 17.5% to 19.2%.</p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-top"><span class="insight-number">−4.8 pp</span><span class="insight-icon" aria-hidden="true">↓</span></div>
+          <h3 class="insight-title">Largest cost-ratio fall · NatWest</h3>
+          <p class="insight-copy">Its reported cost:income ratio moved from 53.4% to 48.6%.</p>
+        </article>
+      </div>
+
+      <div class="analysis-grid">
+        <section class="panel chart-panel" aria-labelledby="chart-title">
+          <div class="chart-head">
+            <div>
+              <h3 class="chart-title" id="chart-title">Return on tangible equity</h3>
+              <p class="chart-desc" id="chart-description">A reported profitability measure. Higher can indicate stronger returns on tangible equity.</p>
+            </div>
+            <div class="metric-switch" role="group" aria-label="Choose a financial metric">
+              <button type="button" data-metric="rote" aria-pressed="true">Return · RoTE</button>
+              <button type="button" data-metric="cost" aria-pressed="false">Efficiency · Cost ratio</button>
+            </div>
+          </div>
+          <div class="chart-legend" aria-label="Chart legend">
+            <span class="legend-item"><i class="legend-swatch" aria-hidden="true"></i>2024</span>
+            <span class="legend-item"><i class="legend-swatch current" aria-hidden="true"></i>2025</span>
+          </div>
+          <div class="chart-rows" id="chart-rows" aria-describedby="chart-description"></div>
+          <div class="scale" aria-hidden="true"><span></span><div class="scale-values" id="scale-values"></div></div>
+          <div class="chart-note"><b>Reading the chart</b><span id="chart-note">These are each group’s own reported RoTE figures. Definitions and business mix can differ, so use the comparison as a starting point rather than a strict ranking.</span></div>
+        </section>
+
+        <aside class="panel reading-panel" aria-labelledby="read-title">
+          <div class="reading-label">Analyst read-through</div>
+          <div>
+            <h3 id="read-title">The sample improved on both measures.</h3>
+            <p>Each group paired a higher reported RoTE with a lower reported cost:income ratio in 2025. NatWest led the sample on the size of both changes, while Lloyds and Barclays also moved in the same direction.</p>
+          </div>
+          <div class="read-facts">
+            <div class="read-fact"><span class="fact-index">01</span><span><strong>Returns:</strong> higher RoTE can signal stronger profitability, but says little on its own about risk or capital use.</span></div>
+            <div class="read-fact"><span class="fact-index">02</span><span><strong>Costs:</strong> a lower ratio can indicate improved operating efficiency; income mix and one-off costs also move it.</span></div>
+            <div class="read-fact"><span class="fact-index">03</span><span><strong>Context:</strong> these are group figures, not a recommendation or a forecast.</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="panel table-panel" aria-labelledby="table-title">
+        <div class="table-head">
+          <h3 id="table-title">Reported figures at a glance</h3>
+          <p id="table-metric-label">Return on tangible equity (RoTE), %</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Banking group</th><th scope="col">FY 2024</th><th scope="col">FY 2025</th><th scope="col">Change</th><th scope="col">Direction</th></tr></thead>
+            <tbody id="metrics-table"></tbody>
+          </table>
+        </div>
+        <p class="table-foot" id="table-foot">RoTE is the group’s reported return on tangible equity. The ratio names and definitions follow each company’s published results.</p>
+      </section>
+    </section>
+
+    <section class="panel prices-panel" id="prices" aria-labelledby="prices-title">
+      <div class="prices-head">
+        <div><p class="section-kicker">02 / Market data</p><h2 id="prices-title">Stocks &amp; share prices</h2></div>
+        <p class="section-sub">Explore price moves in the interactive stock heatmap. It opens on the S&amp;P 500; use the available source controls or open the full screener to search supported markets.</p>
+      </div>
+      <div class="prices-toolbar">
+        <div class="market-facts" aria-label="Market data coverage">
+          <span class="market-fact"><strong>70+</strong> markets in TradingView's screener</span>
+          <span class="market-fact"><strong>50+</strong> countries</span>
+          <span class="market-fact">Exchange coverage and delay vary</span>
+        </div>
+        <div class="prices-actions">
+          <a class="prices-button primary" href="https://www.tradingview.com/screener/" target="_blank" rel="noopener noreferrer">Open global stock screener ↗</a>
+          <a class="prices-button" href="https://www.tradingview.com/widget-docs/markets/" target="_blank" rel="noopener noreferrer">Check data coverage ↗</a>
+        </div>
+      </div>
+      <div class="stock-widget-shell">
+        <div class="tradingview-widget-container">
+          <div class="tradingview-widget-container__widget"></div>
+          <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/heatmap/stock/" target="_blank" rel="noopener nofollow">Stock Heatmap</a> by TradingView</div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>
+            {
+              "dataSource": "SPX500",
+              "blockSize": "market_cap_basic",
+              "blockColor": "change",
+              "grouping": "sector",
+              "locale": "en",
+              "symbolUrl": "",
+              "colorTheme": "light",
+              "exchanges": [],
+              "hasTopBar": true,
+              "isDataSetEnabled": true,
+              "isZoomEnabled": true,
+              "hasSymbolTooltip": true,
+              "isMonoSize": false,
+              "width": "100%",
+              "height": "100%"
+            }
+          </script>
+        </div>
+      </div>
+      <p class="prices-disclosure">Prices are provided by TradingView and may be delayed or end-of-day depending on the exchange. The screener covers many markets, but unsupported listings may be missing; it is not a guaranteed complete or real-time feed. <a href="https://www.tradingview.com/widget/" target="_blank" rel="noopener noreferrer">TradingView widget and data notes ↗</a></p>
+      <details class="provider-details">
+        <summary>About the external market-data widget</summary>
+        <p>The heatmap loads from TradingView and keeps TradingView attribution. TradingView says its free widgets use its provided market data, while real-time website data may require an agreement with the relevant exchange. The widget provider receives technical information needed to deliver it, including the page URL, widget type, displayed symbol, and IP address. See <a href="https://www.tradingview.com/widget-docs/faq/general/" target="_blank" rel="noopener noreferrer">widget FAQs</a> and <a href="https://www.tradingview.com/privacy-policy/" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
+      </details>
+    </section>
+
+    <section class="panel events-panel" id="events" aria-labelledby="events-title">
+      <div class="events-head">
+        <div><p class="section-kicker">03 / Market events</p><h2 id="events-title">What’s coming up — and why it matters.</h2></div>
+        <p class="section-sub">Follow scheduled economic releases and central-bank decisions, then use the guide to think through how they could affect company earnings, borrowing costs, and share valuations.</p>
+      </div>
+      <div class="events-layout">
+        <section class="calendar-card" aria-label="Upcoming economic events calendar">
+          <div class="calendar-card-head"><strong>Upcoming economic events</strong><a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener noreferrer">Open full calendar ↗</a></div>
+          <div class="calendar-widget-shell">
+            <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-economic-calendar.js"></script>
+            <tv-economic-calendar></tv-economic-calendar>
+            <noscript><p class="calendar-fallback">Turn on JavaScript to view the live calendar, or <a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener noreferrer">open it on TradingView ↗</a>.</p></noscript>
+          </div>
+        </section>
+        <aside class="impact-panel" aria-labelledby="impact-title">
+          <div class="impact-heading">A quick guide</div>
+          <h3 class="impact-title" id="impact-title">How an event can move shares</h3>
+          <p class="impact-intro">Economic news can change expectations for growth, company profits, and interest rates. Possible channels include:</p>
+          <div class="impact-list">
+            <article class="impact-item"><h3>Interest-rate decisions</h3><p>Higher expected rates can raise borrowing costs and the rate investors use to value future profits. Banks and other sectors may react differently.</p></article>
+            <article class="impact-item"><h3>Inflation releases</h3><p>Inflation that stays higher than expected may increase the chance of tighter policy and squeeze some firms’ costs; lower inflation can ease those pressures.</p></article>
+            <article class="impact-item"><h3>Jobs and growth data</h3><p>Stronger activity can support sales expectations, while also keeping rates higher for longer. Weaker activity can reduce expected sales even if it eases rate pressure.</p></article>
+            <article class="impact-item"><h3>Company results and guidance</h3><p>Results and outlook can shift expectations for that company directly. These company-specific events sit outside this macroeconomic calendar.</p></article>
+          </div>
+          <p class="expectations-note"><strong>Compare with expectations.</strong> Markets often react to the gap between the reported figure and the forecast, so a headline number alone may not explain a price move. <a href="https://www.tradingview.com/support/solutions/43000759911-economic-calendar-track-all-major-market-events/" target="_blank" rel="noopener noreferrer">How to read actual vs forecast ↗</a></p>
+        </aside>
+      </div>
+      <p class="events-disclosure">Calendar provided by TradingView and may be delayed, incomplete, or revised. Event effects are uncertain and can differ across companies; this is educational information, not investment advice. <a href="https://www.tradingview.com/widget-docs/widgets/calendars/economic-calendar/" target="_blank" rel="noopener noreferrer">About the calendar widget ↗</a></p>
+    </section>
+
+    <section class="panel news-desk" id="news" aria-labelledby="news-title">
+      <div class="news-head">
+        <div><p class="section-kicker">04 / News desk</p><h2 id="news-title">Financial news, at source.</h2></div>
+        <p class="section-sub">Browse current market and business coverage from selected established publishers. Stories open on the publisher’s own site; some pages may require a subscription.</p>
+      </div>
+      <form class="news-search" action="https://news.google.com/search" method="get" target="_blank" rel="noopener noreferrer">
+        <input type="search" name="q" aria-label="Search financial news" placeholder="Search markets, companies, rates…" required>
+        <input type="hidden" name="hl" value="en-GB">
+        <input type="hidden" name="gl" value="GB">
+        <input type="hidden" name="ceid" value="GB:en">
+        <button type="submit">Search Google News ↗</button>
+        <p class="search-caption">Search opens Google News in a new tab. The search terms you enter are sent to Google.</p>
+      </form>
+      <div class="news-links" aria-label="Publisher news pages">
+        <a class="news-link" href="https://www.reuters.com/markets/" target="_blank" rel="noopener noreferrer"><span class="news-link-top"><span class="news-category">Global markets</span><span class="news-external" aria-hidden="true">↗</span></span><span class="news-publisher">Reuters</span><span class="news-cta">Open markets coverage</span></a>
+        <a class="news-link" href="https://www.ft.com/markets" target="_blank" rel="noopener noreferrer"><span class="news-link-top"><span class="news-category">Markets & analysis</span><span class="news-external" aria-hidden="true">↗</span></span><span class="news-publisher">Financial Times</span><span class="news-cta">Open markets coverage</span></a>
+        <a class="news-link" href="https://www.bloomberg.com/markets" target="_blank" rel="noopener noreferrer"><span class="news-link-top"><span class="news-category">Markets & economy</span><span class="news-external" aria-hidden="true">↗</span></span><span class="news-publisher">Bloomberg</span><span class="news-cta">Open markets coverage</span></a>
+        <a class="news-link" href="https://www.bbc.co.uk/news/business" target="_blank" rel="noopener noreferrer"><span class="news-link-top"><span class="news-category">UK & global business</span><span class="news-external" aria-hidden="true">↗</span></span><span class="news-publisher">BBC News</span><span class="news-cta">Open business coverage</span></a>
+      </div>
+      <div class="news-policy"><span class="policy-mark" aria-hidden="true">i</span><span>This is a link directory, not a reproduced news feed. Financial Analyser does not copy or display publishers’ headlines, article text, summaries, or images. UK government guidance says republishing newspaper and magazine content on a website generally requires a licence. <a href="https://www.gov.uk/find-licences/nla-media-access-limited-corporate-website-republishing-licence" target="_blank" rel="noopener noreferrer">Read the guidance ↗</a> Coverage is selected, not exhaustive; this is not a formal accreditation list.</span></div>
+    </section>
+
+    <section class="lower-grid" aria-label="Methodology and references">
+      <section class="panel info-panel" id="methodology" aria-labelledby="method-title">
+        <p class="section-kicker">05 / Method</p>
+        <h3 id="method-title">How to read this comparison</h3>
+        <div class="method-list">
+          <div class="method-item"><span class="method-num">01</span><div><strong>Use reported full-year figures</strong><p>Values are taken from each group’s FY2025 annual results and compared with its FY2024 figure. All data is at group level.</p></div></div>
+          <div class="method-item"><span class="method-num">02</span><div><strong>Compare the direction, then check definitions</strong><p>Change is calculated as FY2025 minus FY2024 in percentage points. NatWest’s cost:income ratio excludes litigation and conduct costs; definitions may differ across groups.</p></div></div>
+          <div class="method-item"><span class="method-num">03</span><div><strong>Keep business mix in view</strong><p>Barclays, Lloyds, and NatWest operate different businesses. Returns and efficiency ratios alone cannot explain risk, capital needs, or the outlook.</p></div></div>
+        </div>
+      </section>
+
+      <section class="panel info-panel" id="sources" aria-labelledby="source-title">
+        <p class="section-kicker">06 / Sources</p>
+        <h3 id="source-title">Company filings and results</h3>
+        <div class="source-list">
+          <a class="source-link" href="https://home.barclays/content/dam/home-barclays/documents/investor-relations/reports-and-events/annual-reports/2025/Barclays-PLC-Annual-Report-2025.pdf" target="_blank" rel="noopener noreferrer"><span><strong>Barclays PLC · Annual Report 2025</strong><small>RoTE and cost:income ratio, FY2025 and FY2024</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+          <a class="source-link" href="https://www.lloydsbankinggroup.com/assets/pdfs/investors/financial-performance/lloyds-banking-group-plc/2025/q4/2025-lbg-fy-results.pdf" target="_blank" rel="noopener noreferrer"><span><strong>Lloyds Banking Group · 2025 results</strong><small>Key metrics and ratios, FY2025 and FY2024</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+          <a class="source-link" href="https://www.natwestgroup.com/news-and-insights/latest-stories/financial-reporting/2026/feb/annual-results-2025.html" target="_blank" rel="noopener noreferrer"><span><strong>NatWest Group · Annual Results 2025</strong><small>Performance summary and reported ratios</small></span><span class="source-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="disclaimer">For educational purposes only. This comparison is not investment advice, a valuation, or a view on future performance. Figures are reported by the companies and may not be directly comparable.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span><span class="footer-brand">Financial Analyser</span> · Independent finance notes</span>
+    <span class="footer-right">Data: FY2024–FY2025 · Source links open in a new tab</span>
+  </footer>
+
+  <script>
+    const bankData = [
+      { name: "Barclays", type: "Group", rote: [10.5, 11.3], cost: [62.0, 61.0] },
+      { name: "Lloyds", type: "Banking Group", rote: [12.3, 12.9], cost: [60.4, 58.6] },
+      { name: "NatWest", type: "Group", rote: [17.5, 19.2], cost: [53.4, 48.6] }
+    ];
+
+    const metrics = {
+      rote: {
+        title: "Return on tangible equity",
+        short: "RoTE",
+        tableLabel: "Return on tangible equity (RoTE), %",
+        description: "A reported profitability measure. Higher can indicate stronger returns on tangible equity.",
+        note: "These are each group’s own reported RoTE figures. Definitions and business mix can differ, so use the comparison as a starting point rather than a strict ranking.",
+        max: 20,
+        ticks: [0, 5, 10, 15, 20],
+        values: (bank) => bank.rote,
+        format: (n) => `${n.toFixed(1)}%`,
+        tableFoot: "RoTE is the group’s reported return on tangible equity. The ratio names and definitions follow each company’s published results.",
+        readTitle: "The sample improved on both measures."
+      },
+      cost: {
+        title: "Cost:income ratio",
+        short: "Cost ratio",
+        tableLabel: "Cost:income ratio, % (lower is generally more efficient)",
+        description: "Operating costs as a share of income. A lower reported ratio can indicate improved efficiency.",
+        note: "NatWest’s cost:income ratio excludes litigation and conduct costs. The calculation and exclusions can differ across groups, so compare definitions before drawing conclusions.",
+        max: 70,
+        ticks: [0, 20, 40, 60],
+        values: (bank) => bank.cost,
+        format: (n) => `${Number.isInteger(n) ? n.toFixed(0) : n.toFixed(1)}%`,
+        tableFoot: "A lower cost:income ratio is generally interpreted as greater operating efficiency. NatWest excludes litigation and conduct costs; definitions may differ across groups.",
+        readTitle: "All three reported lower cost ratios."
+      }
+    };
+
+    const chartRows = document.getElementById("chart-rows");
+    const scaleValues = document.getElementById("scale-values");
+    const tableBody = document.getElementById("metrics-table");
+    const buttons = document.querySelectorAll("[data-metric]");
+
+    function render(metricKey) {
+      const metric = metrics[metricKey];
+      document.getElementById("chart-title").textContent = metric.title;
+      document.getElementById("chart-description").textContent = metric.description;
+      document.getElementById("chart-note").textContent = metric.note;
+      document.getElementById("table-metric-label").textContent = metric.tableLabel;
+      document.getElementById("table-foot").textContent = metric.tableFoot;
+      document.getElementById("read-title").textContent = metric.readTitle;
+
+      chartRows.innerHTML = bankData.map((bank, index) => {
+        const values = metric.values(bank);
+        const priorWidth = Math.min(100, values[0] / metric.max * 100);
+        const currentWidth = Math.min(100, values[1] / metric.max * 100);
+        return `<div class="bank-row">
+          <div class="bank-name">${bank.name}<span class="bank-type">${bank.type}</span></div>
+          <div class="bank-bars" aria-label="${bank.name}: FY 2024 ${metric.format(values[0])}; FY 2025 ${metric.format(values[1])}">
+            <div class="bar-line"><span class="bar-year">2024</span><div class="bar-track" role="img" aria-label="FY 2024, ${metric.format(values[0])}"><div class="bar-fill" style="width:${priorWidth}%"></div></div><span class="bar-value">${metric.format(values[0])}</span></div>
+            <div class="bar-line"><span class="bar-year">2025</span><div class="bar-track" role="img" aria-label="FY 2025, ${metric.format(values[1])}"><div class="bar-fill current" style="width:${currentWidth}%"></div></div><span class="bar-value">${metric.format(values[1])}</span></div>
+          </div>
+        </div>`;
+      }).join("");
+
+      scaleValues.innerHTML = metric.ticks.map((tick) => `<span>${tick}%</span>`).join("");
+      tableBody.innerHTML = bankData.map((bank) => {
+        const values = metric.values(bank);
+        const delta = values[1] - values[0];
+        const deltaText = `${delta > 0 ? "+" : delta < 0 ? "−" : ""}${Math.abs(delta).toFixed(1)} pp`;
+        const direction = metricKey === "cost" ? (delta < 0 ? "Lower" : delta > 0 ? "Higher" : "Unchanged") : (delta > 0 ? "Higher" : delta < 0 ? "Lower" : "Unchanged");
+        const directionClass = (metricKey === "cost" ? delta <= 0 : delta >= 0) ? "delta" : "";
+        return `<tr><td>${bank.name}</td><td>${metric.format(values[0])}</td><td>${metric.format(values[1])}</td><td>${deltaText}</td><td><span class="${directionClass}">${direction}</span></td></tr>`;
+      }).join("");
+      buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.metric === metricKey)));
+    }
+
+    buttons.forEach((button) => button.addEventListener("click", () => render(button.dataset.metric)));
+    render("rote");
+  </script>
+</body>
+</html>
